@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Water Gun</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(180deg, #f5f5f7, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #1d1d1f;
+        }
+
+        .startdiv,
+        .gamediv,
+        .enddiv {
+            background: white;
+            padding: 60px 80px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            animation: fadeIn 0.5s ease;
+            min-width: 350px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+        }
+
+        button {
+            background: #0071e3;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 999px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.25s ease;
+        }
+
+        button:hover {
+            background: #0077ed;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,113,227,0.3);
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        .gamediv span {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .gamediv button {
+            background: #f5f5f7;
+            color: #1d1d1f;
+            border: 1px solid #d2d2d7;
+        }
+
+        .gamediv button:hover {
+            background: #e8e8ed;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+        }
+
+        .enddiv h1 {
+            margin-bottom: 20px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="startdiv" id="startdiv">
+        <h1>SNAKE WATER GUN</h1>
+        <button id="startgamebutton">START GAME</button>
+    </div>
+
+    <div class="gamediv" id="gamediv" style="display: none;">
+        <h1>CHOOSE ONE</h1>
+        <span>
+            <button id="snakebutton">SNAKE</button>
+            <button id="waterbutton">WATER</button>
+            <button id="gunbutton">GUN</button>
+        </span>
+    </div>
+
+    <div class="enddiv" id="enddiv" style="display: none;">
+        <h1>PLAY AGAIN</h1>
+        <button id="playagainbutton">CLICK</button>
+    </div>
+
+    <script>
+        const startdiv = document.querySelector('#startdiv')
+        const gamediv = document.querySelector('#gamediv')
+        const enddiv = document.querySelector('#enddiv')
+        
+        const startgamebutton = document.querySelector('#startgamebutton')
+        const snakebutton = document.querySelector('#snakebutton')
+        const waterbutton = document.querySelector('#waterbutton')
+        const gunbutton = document.querySelector('#gunbutton')
+        const playagainbutton = document.querySelector('#playagainbutton')
+
+        let buttonvalue = 0
+        let realanswer = ""
+        let gamevalue = 0
+
+        startgamebutton.addEventListener('click', function(){
+            startdiv.style.display = "none"
+            gamediv.style.display = "block"
+        })
+
+        random()
+
+        function random() {
+            const values = [1,2,3]
+            gamevalue = values[Math.floor(Math.random() * values.length)]
+
+            if (gamevalue == 1) {
+                realanswer = "SNAKE"
+            } else if (gamevalue == 2) {
+                realanswer = "WATER"
+            } else {
+                realanswer = "GUN"
+            }
+        }
+
+        buttonhandler()
+
+        function buttonhandler(){
+            snakebutton.addEventListener('click', function () {
+                buttonvalue = 1
+                checkwin()
+                changegamedisplay()
+            })
+
+            waterbutton.addEventListener('click', function () {
+                buttonvalue = 2
+                checkwin()
+                changegamedisplay()
+            })
+
+            gunbutton.addEventListener('click', function () {
+                buttonvalue = 3
+                checkwin()
+                changegamedisplay()
+            })
+        }
+
+        function checkwin() {
+            if (gamevalue === buttonvalue) {
+                alert("HURRAY! You guessed right 🎉")
+            } else {
+                alert("OOPS! Real answer was: " + realanswer)
+            }
+        }
+
+        function changegamedisplay() {
+            gamediv.style.display = "none"
+            enddiv.style.display = "block"
+        }
+        
+        playagainbutton.addEventListener('click', function () {
+            enddiv.style.display = "none"
+            gamediv.style.display = "block"
+
+            gamevalue = 0
+            buttonvalue = 0
+            realanswer = ""
+
+            random()
+        })
+    </script>
+</body>
+</html>
